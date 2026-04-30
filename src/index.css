@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ── Custom design tokens ── */
+@theme {
+  --color-primary:    #aa3bff;
+  --color-secondary:  #c084fc;
+  --color-accent:     #00f2ff;
+  --color-background: #020205;
+  --color-surface:    #0d0d14;
+
+  --font-sans:    "Inter",  system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono:    ui-monospace, "Cascadia Code", Menlo, monospace;
+}
+
+/* ── Base ── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis takes over */
+  }
+
+  body {
+    background: #020205;
+    color: #f3f4f6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Hide native cursor globally */
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+
+  /* Text selection */
+  ::selection {
+    background: rgba(170, 59, 255, 0.3);
+    color: #fff;
+  }
+
+  /* Remove default outlines (we use custom focus styles) */
+  :focus {
+    outline: none;
+  }
+}
+
+/* ── Utilities ── */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-mono    { font-family: var(--font-mono); }
+
+  .glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #fff 0%, #9ca3af 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #aa3bff 0%, #00f2ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effects */
+  .glow-primary { text-shadow: 0 0 40px rgba(170,59,255,0.6); }
+  .glow-accent  { text-shadow: 0 0 40px rgba(0,242,255,0.6);  }
+
+  /* Cinematic letter-spacing presets */
+  .tracking-cinematic { letter-spacing: 0.5em; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Reverse spin for loader rings */
+  .animate-reverse-spin {
+    animation: spin 3s linear infinite reverse;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes glitch-x {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px); }
+  75%       { transform: translateX(4px); }
+}
+
+/* ── Lenis smooth scroll integration ── */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
