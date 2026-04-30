@@ -12,9 +12,15 @@ export default defineConfig({
     minify: 'terser',
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three', '@react-three/fiber', '@react-three/drei'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            // example mapping: group react packages into react-vendor, others into vendor
+            if (id.includes('/react/') || id.includes('/react-dom/')) return 'react-vendor';
+            // add more checks for packages you want separated
+            return 'vendor';
+          }
         }
+
       }
     }
   },
